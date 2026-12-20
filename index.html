@@ -148,29 +148,31 @@ button:hover{transform:translateY(-3px)}
       </div>
     </div>
 
-    <div id="anniversary" style="display:none;">
-      <div class="message">
-        <strong>Happy Love Anniversary, My Love! 💗</strong><br><br>
-        Every little moment with you becomes a memory I want to keep forever.
-        Thank you for being my smile on ordinary days and my favourite part of every day.
-        No matter how many years pass, I will always choose you.<br><br>
-        Here's to our story, our laughter, our silly moments, and all the beautiful chapters still waiting for us.
+    <div id="afterCountdown" style="display:none;">
+      <div id="anniversary">
+        <div class="message">
+          <strong>Happy Love Anniversary, My Love! 💗</strong><br><br>
+          Every little moment with you becomes a memory I want to keep forever.
+          Thank you for being my smile on ordinary days and my favourite part of every day.
+          No matter how many years pass, I will always choose you.<br><br>
+          Here's to our story, our laughter, our silly moments, and all the beautiful chapters still waiting for us.
+        </div>
+        <div class="signature">Forever & always, with love</div>
       </div>
-      <div class="signature">Forever & always, with love</div>
-    </div>
 
-    <div class="buttons">
-      <button class="primary" id="musicBtn">♫ Play our love tune</button>
-      <button class="secondary" id="surpriseBtn">Open a little surprise ✨</button>
-    </div>
+      <div class="buttons">
+        <button class="primary" id="musicBtn">♫ Play our love tune</button>
+        <button class="secondary" id="surpriseBtn">Open a little surprise ✨</button>
+      </div>
 
-    <div id="letter" class="hidden">
-      <div class="letter-tag">Secret Note For You</div>
-      <div class="letter-seal">💌</div>
-      <strong class="letter-title">My favourite place is wherever you are.</strong>
-      <p class="letter-body">I may not have the perfect words, but I have a heart that is always full of love for you. Happy 21st December. ❤️</p>
-      <div class="letter-sign">Always yours</div>
-      <button type="button" class="close-letter" id="closeLetterBtn">Close note ↑</button>
+      <div id="letter" class="hidden">
+        <div class="letter-tag">Secret Note For You</div>
+        <div class="letter-seal">💌</div>
+        <strong class="letter-title">My favourite place is wherever you are.</strong>
+        <p class="letter-body">I may not have the perfect words, but I have a heart that is always full of love for you. Happy 21st December. ❤️</p>
+        <div class="letter-sign">Always yours</div>
+        <button type="button" class="close-letter" id="closeLetterBtn">Close note ↑</button>
+      </div>
     </div>
   </main>
 </div>
@@ -180,17 +182,17 @@ button:hover{transform:translateY(-3px)}
 // Countdown ends at 21 December 2026, 00:00:00 local device time.
 const target = new Date(2026, 11, 21, 0, 0, 0);
 const countArea = document.getElementById('countArea');
-const anniversaryArea = document.getElementById('anniversary');
+const afterCountdown = document.getElementById('afterCountdown');
 
 function update(){
   const diff = target - new Date();
   if(diff <= 0){
     countArea.style.display = 'none';
-    anniversaryArea.style.display = 'block';
+    afterCountdown.style.display = 'block';
     return;
   }
   countArea.style.display = 'block';
-  anniversaryArea.style.display = 'none';
+  afterCountdown.style.display = 'none';
 
   const total = Math.floor(diff/1000);
   document.getElementById('days').textContent = String(Math.floor(total/86400)).padStart(2,'0');
