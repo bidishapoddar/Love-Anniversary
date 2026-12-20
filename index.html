@@ -139,6 +139,7 @@ button:hover{transform:translateY(-3px)}
     <div class="sub">one heart · two souls · countless memories</div>
     <div class="date">21 DECEMBER · OUR SPECIAL DAY</div>
     <div class="heart">❤️</div>
+
     <div id="countArea">
       <div class="count-label">Counting every moment until our day...</div>
       <div class="timer">
@@ -148,6 +149,7 @@ button:hover{transform:translateY(-3px)}
         <div class="unit"><div class="num" id="secs">00</div><small>Seconds</small></div>
       </div>
     </div>
+
     <div id="anniversary" class="hidden">
       <div class="message">
         <strong>Happy Love Anniversary, My Love! 💗</strong><br><br>
@@ -158,16 +160,18 @@ button:hover{transform:translateY(-3px)}
       </div>
       <div class="signature">Forever & always, with love</div>
     </div>
+
     <div class="buttons">
       <button class="primary" id="musicBtn">♫ Play our love tune</button>
       <button class="secondary" id="surpriseBtn">Open a little surprise ✨</button>
     </div>
+
     <div id="letter" class="hidden">
       <div class="letter-tag">Secret Note For You</div>
       <div class="letter-seal">💌</div>
       <strong class="letter-title">My favourite place is wherever you are.</strong>
       <p class="letter-body">I may not have the perfect words, but I have a heart that is always full of love for you. Happy 21st December. ❤️</p>
-      <div class="letter-sign">Always yours</div>
+      <div class="letter-sign">Always yours💗</div>
       <button type="button" class="close-letter" id="closeLetterBtn">Close note ↑</button>
     </div>
   </main>
@@ -175,15 +179,21 @@ button:hover{transform:translateY(-3px)}
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// Countdown to 21 December 2026, local device time.
+// Countdown ends at tonight 12:00 AM (21 December 2026, 00:00:00 local device time).
 const target = new Date(2026, 11, 21, 0, 0, 0);
+const countArea = document.getElementById('countArea');
+const anniversaryArea = document.getElementById('anniversary');
+
 function update(){
   const diff = target - new Date();
   if(diff <= 0){
-    document.getElementById('countArea').classList.add('hidden');
-    document.getElementById('anniversary').classList.remove('hidden');
+    countArea.classList.add('hidden');
+    anniversaryArea.classList.remove('hidden');
     return;
   }
+  countArea.classList.remove('hidden');
+  anniversaryArea.classList.add('hidden');
+
   const total = Math.floor(diff/1000);
   document.getElementById('days').textContent = String(Math.floor(total/86400)).padStart(2,'0');
   document.getElementById('hours').textContent = String(Math.floor(total%86400/3600)).padStart(2,'0');
