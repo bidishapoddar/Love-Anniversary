@@ -33,15 +33,10 @@ button{border:0;border-radius:30px;padding:13px 22px;font:600 .9rem 'DM Sans',sa
 button:hover{transform:translateY(-3px)}
 .primary{background:linear-gradient(135deg,#ed7294,#bf456e);color:white}
 .secondary{background:#fff;color:#a04464;border:1px solid #f0c0ce}
-.note{font-size:.75rem;color:#a47b8b;margin-top:18px}
-.hidden{display:none}
+.hidden{display:none !important}
 .float{position:fixed;bottom:-50px;z-index:1;pointer-events:none;animation:rise linear forwards;opacity:.8}
 @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
 
-/* Upgraded Surprise Letter Card */
-  .hidden {
-  display: none !important;
-}
 #letter{
   position:relative;
   background:linear-gradient(180deg,#fffdfd 0%,#fff4f7 100%);
@@ -153,7 +148,7 @@ button:hover{transform:translateY(-3px)}
       </div>
     </div>
 
-    <div id="anniversary" class="hidden">
+    <div id="anniversary" style="display:none;">
       <div class="message">
         <strong>Happy Love Anniversary, My Love! 💗</strong><br><br>
         Every little moment with you becomes a memory I want to keep forever.
@@ -174,7 +169,7 @@ button:hover{transform:translateY(-3px)}
       <div class="letter-seal">💌</div>
       <strong class="letter-title">My favourite place is wherever you are.</strong>
       <p class="letter-body">I may not have the perfect words, but I have a heart that is always full of love for you. Happy 21st December. ❤️</p>
-      <div class="letter-sign">Always yours💗</div>
+      <div class="letter-sign">Always yours</div>
       <button type="button" class="close-letter" id="closeLetterBtn">Close note ↑</button>
     </div>
   </main>
@@ -182,7 +177,7 @@ button:hover{transform:translateY(-3px)}
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// Countdown ends at tonight 12:00 AM (21 December 2026, 00:00:00 local device time).
+// Countdown ends at 21 December 2026, 00:00:00 local device time.
 const target = new Date(2026, 11, 21, 0, 0, 0);
 const countArea = document.getElementById('countArea');
 const anniversaryArea = document.getElementById('anniversary');
@@ -190,12 +185,12 @@ const anniversaryArea = document.getElementById('anniversary');
 function update(){
   const diff = target - new Date();
   if(diff <= 0){
-    countArea.classList.add('hidden');
-    anniversaryArea.classList.remove('hidden');
+    countArea.style.display = 'none';
+    anniversaryArea.style.display = 'block';
     return;
   }
-  countArea.classList.remove('hidden');
-  anniversaryArea.classList.add('hidden');
+  countArea.style.display = 'block';
+  anniversaryArea.style.display = 'none';
 
   const total = Math.floor(diff/1000);
   document.getElementById('days').textContent = String(Math.floor(total/86400)).padStart(2,'0');
