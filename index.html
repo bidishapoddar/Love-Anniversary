@@ -37,10 +37,95 @@ button:hover{transform:translateY(-3px)}
 .hidden{display:none}
 .float{position:fixed;bottom:-50px;z-index:1;pointer-events:none;animation:rise linear forwards;opacity:.8}
 @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-#letter{background:#fff9fa;border:1px solid #f6d1dc;border-radius:22px;padding:20px;margin-top:22px;animation:appear .6s ease}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Upgraded Surprise Letter Card */
+#letter{
+  position:relative;
+  background:linear-gradient(180deg,#fffdfd 0%,#fff4f7 100%);
+  border:1px solid #f3c2d0;
+  border-radius:26px;
+  padding:28px 24px 24px;
+  margin:26px auto 4px;
+  max-width:500px;
+  box-shadow:0 16px 38px #a8496a1c, inset 0 1px 0 #ffffff;
+  animation:appear .55s cubic-bezier(.22,1,.36,1);
+  text-align:center;
+}
+#letter::before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px dashed #f4c8d5;
+  border-radius:20px;
+  pointer-events:none;
+}
+.letter-tag{
+  display:inline-block;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#b14b6d;
+  background:#ffe9f0;
+  border:1px solid #f5c7d5;
+  padding:5px 14px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.letter-seal{
+  width:52px;
+  height:52px;
+  margin:6px auto 12px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.55rem;
+  background:linear-gradient(145deg,#ff85a3,#c94a73);
+  color:#fff;
+  box-shadow:0 8px 18px #c44b7238;
+}
+.letter-title{
+  display:block;
+  font-size:1.08rem;
+  color:#8f3154;
+  margin-bottom:8px;
+}
+.letter-body{
+  font-size:.97rem;
+  line-height:1.85;
+  color:#6f4b5b;
+  margin:0;
+}
+.letter-sign{
+  font-family:'Great Vibes',cursive;
+  font-size:1.95rem;
+  color:#a33e63;
+  margin-top:12px;
+}
+.close-letter{
+  margin-top:14px;
+  background:transparent;
+  box-shadow:none;
+  color:#9c5870;
+  font-size:.8rem;
+  font-weight:500;
+  padding:6px 14px;
+  border-radius:20px;
+}
+.close-letter:hover{
+  transform:none;
+  background:#ffeaf0;
+  color:#8f3154;
+}
+
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .yt-holder{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
-@media(max-width:420px){.unit{min-width:68px;padding:12px 7px}.num{font-size:1.6rem}}
+@media(max-width:420px){
+  .unit{min-width:68px;padding:12px 7px}
+  .num{font-size:1.6rem}
+  #letter{padding:22px 18px 20px}
+}
 </style>
 </head>
 <body>
@@ -78,9 +163,12 @@ button:hover{transform:translateY(-3px)}
       <button class="secondary" id="surpriseBtn">Open a little surprise ✨</button>
     </div>
     <div id="letter" class="hidden">
-      <div class="heart">💌</div>
-      <strong>My favourite place is wherever you are.</strong>
-      <p style="line-height:1.8;margin:10px 0 0">I may not have the perfect words, but I have a heart that is always full of love for you. Happy 21st December. ❤️</p>
+      <div class="letter-tag">Secret Note For You</div>
+      <div class="letter-seal">💌</div>
+      <strong class="letter-title">My favourite place is wherever you are.</strong>
+      <p class="letter-body">I may not have the perfect words, but I have a heart that is always full of love for you. Happy 21st December. ❤️</p>
+      <div class="letter-sign">Always yours</div>
+      <button type="button" class="close-letter" id="closeLetterBtn">Close note ↑</button>
     </div>
   </main>
 </div>
@@ -158,15 +246,36 @@ function toggleMusic(){
   }
 }
 
-document.getElementById('musicBtn').addEventListener('click', toggleMusic);
-document.getElementById('surpriseBtn').addEventListener('click',()=>{
-  document.getElementById('letter').classList.toggle('hidden');
-  for(let i=0;i<22;i++){
-    const el=document.createElement('span');el.className='float';el.textContent=['❤️','💕','💗','✨'][Math.floor(Math.random()*4)];
-    el.style.left=Math.random()*100+'vw';el.style.fontSize=(16+Math.random()*18)+'px';el.style.animationDuration=(4+Math.random()*4)+'s';
-    document.body.appendChild(el);setTimeout(()=>el.remove(),8500);
+const letterEl = document.getElementById('letter');
+const surpriseBtn = document.getElementById('surpriseBtn');
+const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+function spawnHearts(){
+  for(let i=0;i<24;i++){
+    const el=document.createElement('span');
+    el.className='float';
+    el.textContent=['❤️','💕','💗','✨'][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(16+Math.random()*18)+'px';
+    el.style.animationDuration=(4+Math.random()*4)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8500);
   }
-});
+}
+
+function toggleSurprise(forceClose = false){
+  const willOpen = forceClose ? false : letterEl.classList.contains('hidden');
+  letterEl.classList.toggle('hidden', !willOpen);
+  surpriseBtn.textContent = willOpen ? 'Hide surprise 💌' : 'Open a little surprise ✨';
+  if(willOpen){
+    spawnHearts();
+    letterEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+surpriseBtn.addEventListener('click', () => toggleSurprise(false));
+closeLetterBtn.addEventListener('click', () => toggleSurprise(true));
 </script>
 </body>
 </html>
