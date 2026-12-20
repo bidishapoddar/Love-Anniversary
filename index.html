@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Anniversary ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#ff5f83;--wine:#8f3154;--cream:#fff7f5;--ink:#63394a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);overflow-x:hidden;
+background:radial-gradient(circle at 15% 15%,#ffe0e8 0,transparent 32%),radial-gradient(circle at 85% 80%,#f9c9d8 0,transparent 35%),linear-gradient(135deg,#fff8f5,#fce4eb,#fff1f4);background-size:150% 150%;animation:bg 14s ease infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;position:relative}
+.card{width:min(680px,100%);text-align:center;padding:clamp(26px,6vw,54px);border:1px solid #ffffffc9;border-radius:32px;background:#ffffffa8;backdrop-filter:blur(16px);box-shadow:0 24px 80px #9b4c6825;position:relative;z-index:2}
+.eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:#a65d75;font-weight:600}
+h1{font-family:'Great Vibes',cursive;font-size:clamp(3.3rem,10vw,5.8rem);line-height:1.05;color:var(--wine);font-weight:400;margin:14px 0 4px;text-shadow:0 4px 18px #eaa6bb55}
+.sub{font-size:.95rem;letter-spacing:.08em;color:#966477;margin:8px 0 24px}
+.date{display:inline-block;border:1px solid #f3b7c8;background:#fff8fa;padding:9px 20px;border-radius:30px;color:#a04464;font-weight:600;letter-spacing:.08em}
+.heart{font-size:2.2rem;display:inline-block;animation:pulse 1.3s infinite;margin:15px 0}
+@keyframes pulse{50%{transform:scale(1.22)}}
+.count-label{margin:22px 0 14px;color:#98647a}
+.timer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.unit{min-width:88px;padding:15px 10px;border-radius:18px;background:#fff9fa;border:1px solid #f6d1dc;box-shadow:0 8px 22px #a64d6b12}
+.num{font-size:2rem;font-weight:600;color:#b34569;line-height:1.1;font-variant-numeric:tabular-nums}
+.unit small{display:block;margin-top:7px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#a47788}
+.message{font-size:1rem;line-height:1.9;max-width:510px;margin:24px auto 8px;color:#765264}
+.message strong{color:#a33e63}
+.signature{font-family:'Great Vibes',cursive;font-size:2.4rem;color:#a33e63;margin-top:16px}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+button{border:0;border-radius:30px;padding:13px 22px;font:600 .9rem 'DM Sans',sans-serif;cursor:pointer;transition:.2s;box-shadow:0 8px 20px #b34b6b25}
+button:hover{transform:translateY(-3px)}
+.primary{background:linear-gradient(135deg,#ed7294,#bf456e);color:white}
+.secondary{background:#fff;color:#a04464;border:1px solid #f0c0ce}
+.note{font-size:.75rem;color:#a47b8b;margin-top:18px}
+.hidden{display:none}
+.float{position:fixed;bottom:-50px;z-index:1;pointer-events:none;animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+#letter{background:#fff9fa;border:1px solid #f6d1dc;border-radius:22px;padding:20px;margin-top:22px;animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.yt-holder{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+@media(max-width:420px){.unit{min-width:68px;padding:12px 7px}.num{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<div class="yt-holder" aria-hidden="true">
+  <div id="ytPlayer"></div>
+</div>
+<div class="wrap">
+  <main class="card">
+    <div class="eyebrow">A little celebration of us</div>
+    <h1>Our Love Story</h1>
+    <div class="sub">one heart · two souls · countless memories</div>
+    <div class="date">21 DECEMBER · OUR SPECIAL DAY</div>
+    <div class="heart">❤️</div>
+    <div id="countArea">
+      <div class="count-label">Counting every moment until our day...</div>
+      <div class="timer">
+        <div class="unit"><div class="num" id="days">00</div><small>Days</small></div>
+        <div class="unit"><div class="num" id="hours">00</div><small>Hours</small></div>
+        <div class="unit"><div class="num" id="mins">00</div><small>Minutes</small></div>
+        <div class="unit"><div class="num" id="secs">00</div><small>Seconds</small></div>
+      </div>
+    </div>
+    <div id="anniversary" class="hidden">
+      <div class="message">
+        <strong>Happy Love Anniversary, My Love! 💗</strong><br><br>
+        Every little moment with you becomes a memory I want to keep forever.
+        Thank you for being my smile on ordinary days and my favourite part of every day.
+        No matter how many years pass, I will always choose you.<br><br>
+        Here's to our story, our laughter, our silly moments, and all the beautiful chapters still waiting for us.
+      </div>
+      <div class="signature">Forever & always, with love</div>
+    </div>
+    <div class="buttons">
+      <button class="primary" id="musicBtn">♫ Play our love tune</button>
+      <button class="secondary" id="surpriseBtn">Open a little surprise ✨</button>
+    </div>
+    <div id="letter" class="hidden">
+      <div class="heart">💌</div>
+      <strong>My favourite place is wherever you are.</strong>
+      <p style="line-height:1.8;margin:10px 0 0">I may not have the perfect words, but I have a heart that is always full of love for you. Happy 21st December. ❤️</p>
+    </div>
+  </main>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+// Countdown to 21 December 2026, local device time.
+const target = new Date(2026, 11, 21, 0, 0, 0);
+function update(){
+  const diff = target - new Date();
+  if(diff <= 0){
+    document.getElementById('countArea').classList.add('hidden');
+    document.getElementById('anniversary').classList.remove('hidden');
+    return;
+  }
+  const total = Math.floor(diff/1000);
+  document.getElementById('days').textContent = String(Math.floor(total/86400)).padStart(2,'0');
+  document.getElementById('hours').textContent = String(Math.floor(total%86400/3600)).padStart(2,'0');
+  document.getElementById('mins').textContent = String(Math.floor(total%3600/60)).padStart(2,'0');
+  document.getElementById('secs').textContent = String(total%60).padStart(2,'0');
+}
+update(); setInterval(update,1000);
+
+// YouTube IFrame Player for video ID: HexFqifusOk
+const YT_VIDEO_ID = 'HexFqifusOk';
+let ytPlayer = null;
+let ytReady = false;
+let isPlaying = false;
+
+window.onYouTubeIframeAPIReady = function(){
+  ytPlayer = new YT.Player('ytPlayer', {
+    height: '1',
+    width: '1',
+    videoId: YT_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      loop: 1,
+      playlist: YT_VIDEO_ID,
+      rel: 0
+    },
+    events: {
+      onReady: function(){
+        ytReady = true;
+      },
+      onStateChange: function(event){
+        if(event.data === YT.PlayerState.PLAYING){
+          isPlaying = true;
+          document.getElementById('musicBtn').textContent = 'Ⅱ Stop music';
+        } else if(event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED){
+          isPlaying = false;
+          document.getElementById('musicBtn').textContent = '♫ Play our love tune';
+        }
+      },
+      onError: function(){
+        isPlaying = false;
+        document.getElementById('musicBtn').textContent = '♫ Play our love tune';
+        alert('YouTube video embed could not play here. Try opening the page via a local server or hosting instead of file://.');
+      }
+    }
+  });
+};
+
+function toggleMusic(){
+  if(!ytReady || !ytPlayer || typeof ytPlayer.playVideo !== 'function'){
+    alert('Music player is still loading. Please try again in a second.');
+    return;
+  }
+  if(isPlaying){
+    ytPlayer.pauseVideo();
+  } else {
+    ytPlayer.unMute();
+    ytPlayer.setVolume(80);
+    ytPlayer.playVideo();
+  }
+}
+
+document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+  document.getElementById('letter').classList.toggle('hidden');
+  for(let i=0;i<22;i++){
+    const el=document.createElement('span');el.className='float';el.textContent=['❤️','💕','💗','✨'][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*100+'vw';el.style.fontSize=(16+Math.random()*18)+'px';el.style.animationDuration=(4+Math.random()*4)+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),8500);
+  }
+});
+</script>
+</body>
+</html>
